@@ -7,7 +7,7 @@ function App(){
     <>
     <Card name="Anand" noof={8} amount={10} distance={2} forwho="Boys" src={img1}/>
     <Card name="Durga" noof={6} amount={8} distance={1.5} forwho="Girls" src={img2}/>
-    <Card name="Kunuku" noof={4} amount={7} distance={2.5} forwho="Family" src={img3 }/>
+    <Card name="Kunuku" noof={4} amount={7} distance={2.5} forwho="Family" src={img3}/>
     </>
   );
 }
