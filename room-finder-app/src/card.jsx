@@ -5,7 +5,7 @@ function Card(values){
         <div className="room-box">
         <div className="card">
         <div className="Image">
-            <img src="https://placehold.co/150x150?text=IMAGE" alt="profilepic" className="IMAGE"></img>
+            <img src={values.src} alt="profilepic" className="IMAGE"></img>
         </div>
         <div className="container">
         <div className="value">
