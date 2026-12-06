@@ -20,11 +20,11 @@ function Card(values){
         </div>
         <div className="value">
             <h3>DISTANCE</h3>
-            <p>{values.distance}KM </p>
+            <p>{values.distance}KM</p>
         </div>
         <div className="value">
             <h3>RENT</h3>
-            <p>{values.amount}k</p>
+            <p>{values.amount}</p>
         </div>
         </div>
         </div>

@@ -60,3 +60,24 @@ p{
     border-radius: 5px;
     text-transform: capitalize;
 }
+.details {
+    padding: 16px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 200px 20px 1fr;
+    padding: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+}
+
+.row span:last-child {
+    text-transform: capitalize;
+}
+.value{
+    align-items: center;
+    text-align: center;
+}

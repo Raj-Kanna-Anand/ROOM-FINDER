@@ -11,12 +11,38 @@ function WholePage(){
             {room.images.map((img,index)=>
             <img src={img} key={index} className="insideimage"></img>
             )}
-            <p><b>Owner Name:</b>{room.name}</p>
-            <p><b>Rent:</b>{room.rent}</p>
-            <p><b>For:</b>{room.forwhom}</p>
-            <p><b>Members:</b>{room.howmany}</p>
-            <p><b>Distance:</b>{room.distance}km</p>
-            <p><b>Type:</b>{room.type}</p>
+            <div className="details">
+    <div className="row">
+        <span className="label">Owner</span>
+        <span>:</span>
+        <span>{room.name}</span>
+    </div>
+    <div className="row">
+        <span className="label">Rent</span>
+        <span>:</span>
+        <span>₹{room.rent} per month</span>
+    </div>
+    <div className="row">
+        <span className="label">For</span>
+        <span>:</span>
+        <span>{room.forwhom}</span>
+    </div>
+    <div className="row">
+        <span className="label">Members</span>
+        <span>:</span>
+        <span>{room.howmany}</span>
+    </div>
+    <div className="row">
+        <span className="label">Distance</span>
+        <span>:</span>
+        <span>{room.distance} KM</span>
+    </div>
+    <div className="row">
+        <span className="label">Type</span>
+        <span>:</span>
+        <span>{room.type}</span>
+    </div>
+</div>
         </div>
         </>
     );

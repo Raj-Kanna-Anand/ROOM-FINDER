@@ -1,13 +1,13 @@
 import Card from "./card.jsx";
-import img1 from "./assets/img1.jpg"
-import img2 from "./assets/img2.jpg"
-import img3 from "./assets/img3.jpg"
+import { rooms } from "./rooms.js";
 function Cards(){
     return(
     <>
-    <Card id={1} name="Anand" noof={8} amount={10} distance={2} forwho="Boys" src={img1} type="Hostel"/>
-    <Card id={2} name="Durga" noof={6} amount={8} distance={1.5} forwho="Girls" src={img2} type="Room"/>
-    <Card id={3} name="Kunuku" noof={4} amount={7} distance={2.5} forwho="Family" src={img3} type="Room"/>
+    {rooms.map((r)=>(
+        <div>
+           <Card key={r.id} id={r.id} name={r.name} noof={r.howmany} amount={r.rent} distance={r.distance} forwho={r.forwhom} src={r.images[0]} type={r.type}/>
+        </div>
+    ))}
     </>
     );
 }
