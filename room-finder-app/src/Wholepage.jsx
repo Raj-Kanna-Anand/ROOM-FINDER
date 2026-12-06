@@ -2,18 +2,23 @@ import {rooms} from "./rooms.js";
 import { useParams } from "react-router";
 function WholePage(){
     const {id}=useParams();
+    const room=rooms.find((r)=>r.id===Number(id));
+    if(!room) return <p>Not found</p>
     return(
         <>
         <div>
-            <p>{id}</p>
-            <p><b>Owner Name:</b>{rooms[1].name}</p>
-            <p><b>Rent:</b>{rooms[1].rent}</p>
-            <p><b>For:</b>{rooms[1].forwhom}</p>
-            <p><b>Members:</b>{rooms[1].howmany}</p>
-            <p><b>Distance:</b>{rooms[1].distance}</p>
-            <p><b>Type:</b>{rooms[1].type}</p>
+            <h1>Photos of Room</h1>
+            {room.images.map((img,index)=>
+            <img src={img} key={index} className="insideimage"></img>
+            )}
+            <p><b>Owner Name:</b>{room.name}</p>
+            <p><b>Rent:</b>{room.rent}</p>
+            <p><b>For:</b>{room.forwhom}</p>
+            <p><b>Members:</b>{room.howmany}</p>
+            <p><b>Distance:</b>{room.distance}km</p>
+            <p><b>Type:</b>{room.type}</p>
         </div>
         </>
-    )
+    );
 }
 export default WholePage

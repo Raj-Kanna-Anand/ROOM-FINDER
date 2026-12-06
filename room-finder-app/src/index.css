@@ -33,10 +33,30 @@ p{
     flex-wrap: wrap;
 }
 .button{
+    display: inline-block;
     width: 100%;
     border: none;
     border-top: 1px solid black;
     text-align: right;
     padding: 10px;
-
+    text-decoration: none;
+}
+.insideimage{
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 5px;
+    width: 250px;
+    height:180px;
+}
+.img-row{
+    display: flex;
+    overflow-x: auto;
+}
+.hosteltype{
+    width: fit-content;
+    border: 1px solid black;
+    margin-left: 10px;
+    padding: 3px;
+    border-radius: 5px;
+    text-transform: capitalize;
 }
