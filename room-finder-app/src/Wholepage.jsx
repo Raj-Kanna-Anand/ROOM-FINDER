@@ -8,10 +8,12 @@ function WholePage(){
         <>
         <div>
             <h1>Photos of Room</h1>
+            <div className="imagesdis">
             {room.images.map((img,index)=>
             <img src={img} key={index} className="insideimage"></img>
             )}
-            <div className="details">
+            </div>
+    <div className="details">
     <div className="row">
         <span className="label">Owner</span>
         <span>:</span>
@@ -42,6 +44,23 @@ function WholePage(){
         <span>:</span>
         <span>{room.type}</span>
     </div>
+    <div className="row">
+        <span className="label">Cooking</span>
+        <span>:</span>
+        <span>{room.Iscooking}</span>
+    </div>
+    <div className="row">
+        <span className="label">Contact No</span>
+        <span>:</span>
+        <span><a href={`tel:${room.contact}`}>{room.contact}</a></span>
+    </div>
+    <div className="row">
+        <span className="label">Landmark</span>
+        <span>:</span>
+        <span>{room.landmark}</span>
+    </div>
+    <a href={`https://wa.me/91${room.contact}`}className="hosteltype">Whatsapp</a>
+    <a className="hosteltype" href={`https://www.google.com/maps/search/?api=1&query=${room.landmark}`}>Directions</a>
 </div>
         </div>
         </>
