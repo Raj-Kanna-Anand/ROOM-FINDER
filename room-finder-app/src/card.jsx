@@ -1,8 +1,10 @@
+import { Link } from "react-router";
 function Card(values){
 
     return(
         <>
         <div className="room-box">
+        <p className="hosteltype">{values.type}</p>
         <div className="card">
         <div className="Image">
             <img src={values.src} alt="profilepic" className="IMAGE"></img>
@@ -18,15 +20,15 @@ function Card(values){
         </div>
         <div className="value">
             <h3>DISTANCE</h3>
-            <p>{values.distance}KM </p>
+            <p>{values.distance}KM</p>
         </div>
         <div className="value">
             <h3>RENT</h3>
-            <p>{values.amount}k</p>
+            <p>{values.amount}</p>
         </div>
         </div>
         </div>
-        <button className="button">More &gt;</button>
+          <Link to={`/room/${values.id}`} className="button">More{" >"}</Link>
         </div>
         </>
     );
