@@ -1,8 +1,9 @@
+import { Link } from "react-router";
 function AdditionButton(){
     return(
         <>
         <div className="plus">
-            <button className="but">+</button>
+            <Link to={`/add`}><button className="but">+</button></Link>
         </div>
         </>
     );

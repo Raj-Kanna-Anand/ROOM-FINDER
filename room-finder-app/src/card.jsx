@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import AdditionButton from "./addition";
 function Card(values){
 
     return(
@@ -30,6 +31,7 @@ function Card(values){
         </div>
           <Link to={`/room/${values.id}`} className="button">More{" >"}</Link>
         </div>
+        <AdditionButton/>
         </>
     );
 
