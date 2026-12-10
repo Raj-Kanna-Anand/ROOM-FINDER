@@ -1,66 +1,73 @@
-import {rooms} from "./rooms.js";
+import { useEffect,useState } from "react";
+import { supabase } from "./supabaseClient.js";
 import { useParams } from "react-router";
 function WholePage(){
     const {id}=useParams();
-    const room=rooms.find((r)=>r.id===Number(id));
+    const [room,setRoom]=useState(null)
+        useEffect(()=>{
+            async function load() {
+            const {data,error}=await supabase.from("room_storage").select('*').eq('id',id).single();
+            if(error){
+                console.error(error.message);
+            }   
+            else{
+                setRoom(data)
+            } 
+            }
+            load();
+            },[])
     if(!room) return <p>Not found</p>
     return(
-        <>
-        <div>
-            <h1>Photos of Room</h1>
-            <div className="imagesdis">
-            {room.images.map((img,index)=>
-            <img src={img} key={index} className="insideimage"></img>
-            )}
-            </div>
+    <>
+    <div>
     <div className="details">
     <div className="row">
         <span className="label">Owner</span>
         <span>:</span>
-        <span>{room.name}</span>
+        <span>{room.Owner_Name}</span>
     </div>
     <div className="row">
         <span className="label">Rent</span>
         <span>:</span>
-        <span>₹{room.rent} per month</span>
+        <span>₹{room.Rent} per month</span>
     </div>
     <div className="row">
         <span className="label">For</span>
         <span>:</span>
-        <span>{room.forwhom}</span>
+        <span>{room.Gender}</span>
     </div>
     <div className="row">
         <span className="label">Members</span>
         <span>:</span>
-        <span>{room.howmany}</span>
+        <span>{room.Members}</span>
     </div>
     <div className="row">
         <span className="label">Distance</span>
         <span>:</span>
-        <span>{room.distance} KM</span>
+        <span>{room.Distance} KM</span>
     </div>
     <div className="row">
         <span className="label">Type</span>
         <span>:</span>
-        <span>{room.type}</span>
+        <span>{room.Type}</span>
     </div>
     <div className="row">
         <span className="label">Cooking</span>
         <span>:</span>
-        <span>{room.Iscooking}</span>
+        <span>{room.Cooking}</span>
     </div>
     <div className="row">
         <span className="label">Contact No</span>
         <span>:</span>
-        <span><a href={`tel:${room.contact}`}>{room.contact}</a></span>
+        <span><a href={`tel:${room.Phone}`}>{room.Phone}</a></span>
     </div>
     <div className="row">
         <span className="label">Landmark</span>
         <span>:</span>
-        <span>{room.landmark}</span>
+        <span>{room.Landmark}</span>
     </div>
-    <a href={`https://wa.me/91${room.contact}`}className="hosteltype">Whatsapp</a>
-    <a className="hosteltype" href={`https://www.google.com/maps/search/?api=1&query=${room.landmark}`}>Directions</a>
+    <a href={`https://wa.me/91${room.Phone}`}className="hosteltype">Whatsapp</a>
+    <a className="hosteltype" href={`https://www.google.com/maps/search/?api=1&query=${room.Landmark}`}>Directions</a>
 </div>
         </div>
         </>

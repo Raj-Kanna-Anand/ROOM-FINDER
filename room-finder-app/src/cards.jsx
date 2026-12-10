@@ -1,7 +1,7 @@
-import Card from "./card.jsx";
 import { useState } from "react";
 import { rooms } from "./rooms.js";
-function Cards(){
+import FetchData from "./datafetch.jsx";
+function Filtering(){
     const [Rooms,setRooms]=useState("All");
     const [gender,setGender]=useState("All");
    function filterGender(e){
@@ -32,12 +32,10 @@ function Cards(){
         <option value="Hostel">Hostel</option>
     </select>
     </div>
-    {filteredRooms.map((r)=>(
-        <div>
-           <Card key={r.id} id={r.id} name={r.name} noof={r.howmany} amount={r.rent} distance={r.distance} forwho={r.forwhom} src={r.images[0]} type={r.type}/>
-        </div>
-    ))}
+    <div>
+        <FetchData/>
+    </div>
     </>
     );
 }
-export default Cards
+export default Filtering

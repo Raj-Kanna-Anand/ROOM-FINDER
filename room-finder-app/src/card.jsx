@@ -5,27 +5,27 @@ function Card(values){
     return(
         <>
         <div className="room-box">
-        <p className="hosteltype">{values.type}</p>
+        <p className="hosteltype">{values.Type}</p>
         <div className="card">
         <div className="Image">
-            <img src={values.src} alt="profilepic" className="IMAGE"></img>
+            <img src="" alt="profilepic" className="IMAGE"></img>
         </div>
         <div className="container">
         <div className="value">
             <h3>OWNER</h3>
-            <p>{values.name}</p>
+            <p>{values.Owner_Name}</p>
         </div>
         <div className="value">
-            <h3>{values.forwho}</h3>
-            <p>{values.noof}</p>
+            <h3>{values.Gender}</h3>
+            <p>{values.Members}</p>
         </div>
         <div className="value">
             <h3>DISTANCE</h3>
-            <p>{values.distance}KM</p>
+            <p>{values.Distance}KM</p>
         </div>
         <div className="value">
             <h3>RENT</h3>
-            <p>{values.amount}</p>
+            <p>{values.Rent}</p>
         </div>
         </div>
         </div>
