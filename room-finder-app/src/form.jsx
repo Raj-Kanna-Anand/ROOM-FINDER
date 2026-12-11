@@ -1,7 +1,9 @@
-import { useState,useEffect } from "react";
+import { useState} from "react";
+import { useNavigate } from "react-router";
 import { supabase } from "./supabaseClient";
 import "./form.css"
 function Orm(){
+    const navigate=useNavigate();
     const [newCard,setNewCard]=useState({
         Owner_Name:"",
         Rent:"",
@@ -19,17 +21,9 @@ function Orm(){
         if(error){
             console.error("Error inserting ",error.message);
         }
-        setNewCard({
-        Owner_Name:"",
-        Rent:"",
-        Gender:"Boys",
-        Members:"",
-        Distance:"",
-        Type:"Room",
-        Cooking:"Allowed",
-        Phone:"",
-        Landmark:""
-        })
+        else{
+            navigate('/')
+        }
     }
     return(
         <>
